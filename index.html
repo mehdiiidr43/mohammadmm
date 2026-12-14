@@ -1166,6 +1166,18 @@ if ("serviceWorker" in navigator) {
   });
 }
  </script>
+ <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", async () => {
+    try {
+      await navigator.serviceWorker.register("./sw.js");
+      console.log("PWA Ready - Offline Mode Enabled");
+    } catch (error) {
+      console.error("PWA Error:", error);
+    }
+  });
+}
+</script>
 </body>
  
 </html>
