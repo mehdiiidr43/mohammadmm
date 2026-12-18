@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه سؤال مهم 🤍</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #ffffff;
+  color: #222222;
+  font-family: Tahoma, Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  padding: 25px;
+  text-align: center;
+}
+
+.question {
+  font-size: 24px;
+  font-weight: bold;
+  line-height: 2;
+  margin-bottom: 40px;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  min-height: 80px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 35px;
+  font-size: 16px;
+  font-family: Tahoma, Arial, sans-serif;
+  cursor: pointer;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#yes {
+  background: #222222;
+  color: white;
+  transform: scale(1);
+}
+
+#no {
+  background: #eeeeee;
+  color: #222222;
+}
+
+#result {
+  display: none;
+  font-size: 25px;
+  font-weight: bold;
+  line-height: 2;
+  animation: show 0.5s ease;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="main">
+    <div class="question">
+      اگه بیام تهران باهام میای بریم بیرون؟
+    </div>
+
+    <div class="buttons">
+      <button id="yes" type="button">آره ❤️</button>
+      <button id="no" type="button">نه</button>
+    </div>
+  </div>
+
+  <div id="result">
+    عععع پس نمیای تا یه ماه قهرم😭
+  </div>
+
+</div>
+
+<script>
+(function () {
+
+  const yesButton = document.getElementById("yes");
+  const noButton = document.getElementById("no");
+  const main = document.getElementById("main");
+  const result = document.getElementById("result");
+
+  let clickCount = 0;
+  let scale = 1;
+
+  yesButton.addEventListener("click", function () {
+    clickCount++;
+
+    scale = scale * 0.72;
+
+    yesButton.style.transform = "scale(" + scale + ")";
+
+    if (clickCount >= 5) {
+      yesButton.style.opacity = "0.35";
+    }
+
+    if (clickCount >= 8) {
+      yesButton.style.opacity = "0.08";
+    }
+  });
+
+  noButton.addEventListener("click", function () {
+    main.style.display = "none";
+    result.style.display = "block";
+  });
+
+})();
+</script>
+
+</body>
+</html>
